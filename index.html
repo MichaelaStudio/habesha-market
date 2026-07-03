@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Habesha Market - Discover authentic Ethiopian products. Premium coffee, spices, traditional clothing, and handcrafted treasures delivered worldwide.">
+    <meta name="keywords" content="Ethiopian products, Habesha, Ethiopian coffee, Berbere, Teff, Habesha Kemis, Ethiopian spices, Ethiopian market">
+    <meta name="author" content="Habesha Market">
+    <title>Habesha Market | Authentic Ethiopian Products</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <img src="images/logo.png" alt="Habesha Market Logo" class="logo-img">
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <!-- Toggles -->
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark/Light Mode" onclick="toggleTheme()" style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; color: var(--text-primary); transition: background 0.3s; margin-right: 0.5rem;">
+                <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block;">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+            </button>
+            <button class="lang-toggle" id="langToggle" aria-label="Toggle Language" onclick="toggleLanguage()" style="font-size: 1rem; font-weight: bold; font-family: 'Poppins', sans-serif; margin-right: 0.5rem; color: var(--text-primary);">
+                EN
+            </button>
+
+            <div class="nav-search-bar">
+                <input type="text" placeholder="Search..." id="navSearchInput">
+                <button onclick="openSearch()">🔍</button>
+            </div>
+
+            <button class="cart-btn" id="cartBtn" aria-label="Open shopping cart" onclick="openCart()">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="signin-nav-btn btn-primary" style="padding: 0.5rem 1rem; border-radius: 5px; font-size: 0.9rem; font-weight: 500;" onclick="openSignIn()">Sign In</button>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="home">
+        <div class="hero-bg" style="background-image: url('images/hero-banner.jpg');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content hero-animate">
+            <h1 class="premium-heading">
+                Discover Authentic<br>
+                <span>Ethiopian Treasures</span>
+            </h1>
+            <p class="premium-desc">From the highlands of Ethiopia to your doorstep. Premium coffee, aromatic spices, traditional clothing, and handcrafted goods — all in one place.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn-primary btn-premium">Explore Products</a>
+                <a href="#categories" class="btn-secondary btn-premium">Shop Now</a>
+            </div>
+            
+            <div class="hero-stats hero-stats-animate">
+                <div class="stat-card">
+                    <h3>500+</h3>
+                    <p>Products</p>
+                </div>
+                <div class="stat-card">
+                    <h3>100+</h3>
+                    <p>Sellers</p>
+                </div>
+                <div class="stat-card">
+                    <h3>24/7</h3>
+                    <p>Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CATEGORIES ==================== -->
+    <section class="section" id="categories">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-eyebrow">Browse Our Collections</span>
+            <h2>Shop by Category</h2>
+            <div class="accent-line"></div>
+            <p>Explore our curated collection of authentic Ethiopian products</p>
+        </div>
+
+        <div class="categories-grid-premium" data-aos="fade-up" data-aos-delay="100">
+            <div class="category-card-premium" onclick="filterByCategory('food')" data-aos="zoom-in" data-aos-delay="0">
+                <img src="images/food3.jpg" alt="Ethiopian Food" loading="lazy">
+                <div class="cat-overlay">
+                    <div class="cat-icon">🍲</div>
+                    <h3>Food</h3>
+                    <p>10 Products</p>
+                    <span class="cat-explore-btn">Explore →</span>
+                </div>
+            </div>
+            <div class="category-card-premium" onclick="filterByCategory('clothing')" data-aos="zoom-in" data-aos-delay="100">
+                <img src="images/cloth2.jpg" alt="Traditional Clothing" loading="lazy">
+                <div class="cat-overlay">
+                    <div class="cat-icon">👗</div>
+                    <h3>Clothing</h3>
+                    <p>10 Products</p>
+                    <span class="cat-explore-btn">Explore →</span>
+                </div>
+            </div>
+            <div class="category-card-premium" onclick="filterByCategory('drinks')" data-aos="zoom-in" data-aos-delay="200">
+                <img src="images/drink2.jpg" alt="Ethiopian Drinks" loading="lazy">
+                <div class="cat-overlay">
+                    <div class="cat-icon">☕</div>
+                    <h3>Drinks</h3>
+                    <p>4 Products</p>
+                    <span class="cat-explore-btn">Explore →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WHY CHOOSE US ==================== -->
+    <section class="section" id="why-us">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-eyebrow">Our Promise</span>
+            <h2>Why Choose Habesha Market?</h2>
+            <div class="accent-line"></div>
+        </div>
+        <div class="why-grid">
+            <div class="why-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="why-icon">🌟</div>
+                <h3>Authentic Products</h3>
+                <p>Every item is sourced directly from Ethiopian artisans and farmers, ensuring 100% cultural authenticity.</p>
+            </div>
+            <div class="why-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="why-icon">🔒</div>
+                <h3>Secure Payments</h3>
+                <p>Your transactions are protected with industry-standard SSL encryption and secure payment gateways.</p>
+            </div>
+            <div class="why-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="why-icon">🚚</div>
+                <h3>Fast Delivery</h3>
+                <p>Reliable nationwide delivery with real-time tracking so your products arrive safely and on time.</p>
+            </div>
+            <div class="why-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="why-icon">📞</div>
+                <h3>24/7 Support</h3>
+                <p>Our dedicated support team is always available to help you with any questions or concerns.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRODUCTS ==================== -->
+    <section class="section" id="products">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-eyebrow">Handpicked for You</span>
+            <h2>Our Products</h2>
+            <div class="accent-line"></div>
+            <p>Handpicked Ethiopian products, sourced directly from local artisans and farmers</p>
+        </div>
+
+        <div class="products-filter" data-aos="fade-up" data-aos-delay="100">
+            <button class="filter-btn active" data-category="all">All Products</button>
+            <button class="filter-btn" data-category="food">🍲 Food</button>
+            <button class="filter-btn" data-category="clothing">👗 Clothing</button>
+            <button class="filter-btn" data-category="drinks">☕ Drinks</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Products rendered by JavaScript -->
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section class="section" id="about">
+        <div class="about-grid">
+            <div class="about-image" data-aos="fade-right">
+                <img src="images/hero-banner.jpg" alt="About Habesha Market" loading="lazy">
+            </div>
+            <div class="about-text" data-aos="fade-left">
+                <span class="section-eyebrow">Our Story</span>
+                <h2>Born from Ethiopian Heritage</h2>
+                <div class="accent-line" style="margin: 1rem 0;"></div>
+                <p>
+                    Habesha Market was born from a deep love for Ethiopian culture and a desire to share its richness with the world. We work directly with Ethiopian farmers, artisans, and craftspeople to bring you the most authentic products.
+                </p>
+                <p style="margin-top: 1rem;">
+                    Every product tells a story — from hand-picked coffee beans in Yirgacheffe to intricate embroidery on our traditional Habesha Kemis. We believe in fair trade, sustainability, and preserving Ethiopian traditions.
+                </p>
+                <div class="about-stats">
+                    <div class="stat">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Happy Customers</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">24</div>
+                        <div class="stat-label">Products</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Ethiopian Partners</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">🌍</div>
+                        <div class="stat-label">Worldwide Shipping</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS ==================== -->
+    <section class="section" id="testimonials">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-eyebrow">Customer Reviews</span>
+            <h2>What Our Customers Say</h2>
+            <div class="accent-line"></div>
+            <p>Real reviews from our valued customers around the world</p>
+        </div>
+        <div class="testimonials-container" id="testimonialsContainer" data-aos="fade-up" data-aos-delay="100">
+            <!-- Rendered by JavaScript -->
+        </div>
+    </section>
+
+    <!-- ==================== NEWSLETTER ==================== -->
+    <section class="section" id="contact">
+        <div class="newsletter-premium" data-aos="fade-up">
+            <span class="section-eyebrow">Stay in the Loop</span>
+            <h2>Stay Connected</h2>
+            <p>Subscribe to get updates on new products, Ethiopian recipes, and exclusive deals.</p>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit" class="btn-primary btn-premium">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer-premium">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <span class="logo">
+                    <img src="images/logo.png" alt="Habesha Market Logo" class="logo-img-footer">
+                </span>
+                <p>Bringing authentic Ethiopian products to the world. Quality, tradition, and culture in every product.</p>
+                <div class="social-links">
+                    <a href="https://github.com/MichaelaMasresha" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-icon">
+                        <svg height="20" width="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+                    </a>
+                    <a href="https://t.me/Mikaela_MT" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="social-icon">
+                        <svg height="20" width="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.181-4.68c.223-.198-.054-.309-.346-.111l-6.4 4.024-2.76-.86c-.6-.188-.61-.6.125-.89l10.736-4.137c.498-.184.93.111.785.918z" /></svg>
+                    </a>
+                </div>
+                <p class="footer-developer">
+                    <strong>Developed by:</strong> MichaelaMasresha<br>
+                    <strong>Email:</strong> <a href="mailto:michaelamasresha6@gmail.com">michaelamasresha6@gmail.com</a>
+                </p>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#" onclick="filterByCategory('food')">Food</a></li>
+                    <li><a href="#" onclick="filterByCategory('clothing')">Clothing</a></li>
+                    <li><a href="#" onclick="filterByCategory('drinks')">Drinks</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns Policy</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Habesha Market. Developed by MichaelaMasresha. | Made with ❤️ for Ethiopian Culture</p>
+        </div>
+    </footer>
+
+    <!-- ==================== CART DRAWER ==================== -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>🛒 Your Cart</h3>
+            <button class="cart-close" onclick="closeCart()" aria-label="Close cart">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <div class="cart-empty-icon">🛒</div>
+                <p>Your cart is empty</p>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;">Discover our amazing Ethiopian products!</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalAmount">$0.00</span>
+            </div>
+            <button class="btn-primary checkout-btn" onclick="closeCart()">
+                Add Product
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== SEARCH MODAL ==================== -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 style="color: white; font-family: 'Outfit', sans-serif;">Search Products</h3>
+                <button onclick="closeSearch()" style="background: transparent; border: none; color: white; font-size: 1.3rem; cursor: pointer;">✕</button>
+            </div>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search for coffee, spices, clothing..." oninput="searchProducts(this.value)">
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- ==================== SIGN IN MODAL ==================== -->
+    <div class="signin-overlay" id="signInOverlay" onclick="closeSignIn()"></div>
+    <div class="signin-modal" id="signInModal">
+        <div class="signin-header">
+            <h3>Sign In to Your Account</h3>
+            <button class="signin-close" onclick="closeSignIn()" aria-label="Close sign in">✕</button>
+        </div>
+        <form class="signin-form" id="signInForm">
+            <div class="form-group">
+                <label for="signinEmail">Email Address</label>
+                <input type="email" id="signinEmail" placeholder="michaelamasresha6@gmail.com" required>
+            </div>
+            <div class="form-group">
+                <label for="signinPassword">Password</label>
+                <input type="password" id="signinPassword" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">Sign In</button>
+        </form>
+    </div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+    <rect width="400" height="300" rx="24" fill="#ecfeff" />
+    <path d="M140 220c20-50 38-80 60-96 16 18 34 45 56 96z" fill="#0f766e" />
+    <circle cx="198" cy="120" r="34" fill="#f59e0b" />
+    <text x="200" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="22"
+        fill="#115e59">Contemporary Style</text>
+</svg>

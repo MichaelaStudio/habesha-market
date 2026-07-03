@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+    <rect width="400" height="300" rx="24" fill="#fff7ed" />
+    <rect x="126" y="84" width="148" height="132" rx="22" fill="#92400e" />
+    <rect x="148" y="104" width="104" height="92" rx="16" fill="#f59e0b" />
+    <path d="M166 142c8-18 26-26 44-22 12 3 22 12 28 24" stroke="#7c2d12" stroke-width="8" fill="none"
+        stroke-linecap="round" />
+    <text x="200" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#7c2d12">Coffee &
+        Tea</text>
+</svg>

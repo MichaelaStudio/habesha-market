@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+    <rect width="400" height="300" rx="24" fill="#f5f3ff" />
+    <rect x="142" y="66" width="116" height="168" rx="28" fill="#111827" />
+    <rect x="156" y="82" width="88" height="136" rx="20" fill="#f9fafb" />
+    <circle cx="200" cy="150" r="40" fill="#e5e7eb" />
+    <path d="M200 118v32l20 20" stroke="#111827" stroke-width="8" fill="none" stroke-linecap="round"
+        stroke-linejoin="round" />
+    <text x="200" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#4c1d95">Watch
+        placeholder</text>
+</svg>

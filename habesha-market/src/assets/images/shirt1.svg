@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+    <rect width="400" height="300" rx="24" fill="#ecfeff" />
+    <path d="M136 90l36-24h96l36 24 28 48-38 44-40-20-28 22-28-22-40 20-38-44z" fill="#14b8a6" />
+    <path d="M168 112l30 20h44l30-20" stroke="#0f766e" stroke-width="8" fill="none" stroke-linecap="round" />
+    <text x="200" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#115e59">Shirt
+        placeholder</text>
+</svg>

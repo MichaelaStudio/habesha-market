@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+    <rect width="400" height="300" rx="24" fill="#fff7ed" />
+    <rect x="118" y="72" width="164" height="156" rx="24" fill="#dc2626" />
+    <path d="M148 92h104l12 26-34 18-18-14-18 14-34-18z" fill="#f59e0b" />
+    <path d="M164 138c16 10 22 24 22 40v22h-24v-22c0-10-4-18-12-24z" fill="#7c2d12" />
+    <path d="M236 138c-16 10-22 24-22 40v22h24v-22c0-10 4-18 12-24z" fill="#7c2d12" />
+    <text x="200" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#7c2d12">Traditional
+        Cloth</text>
+</svg>

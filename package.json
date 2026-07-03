@@ -1,0 +1,12 @@
+{
+  "name": "habesha-market",
+  "version": "1.0.0",
+  "description": "Habesha Market - Premium Ethiopian E-Commerce Store",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": ["ethiopian", "e-commerce", "habesha", "market", "coffee", "spices"],
+  "author": "Habesha Market",
+  "license": "MIT"
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+    <rect width="400" height="300" rx="24" fill="#f5f3ff" />
+    <rect x="132" y="78" width="136" height="144" rx="28" fill="#111827" />
+    <rect x="146" y="96" width="108" height="108" rx="20" fill="#f9fafb" />
+    <circle cx="200" cy="150" r="30" fill="#d97706" />
+    <text x="200" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#4c1d95">Modern
+        Fashion</text>
+</svg>

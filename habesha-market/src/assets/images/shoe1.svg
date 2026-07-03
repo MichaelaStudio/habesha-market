@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+    <rect width="400" height="300" rx="24" fill="#f3f4f6" />
+    <path d="M90 210c18-32 35-45 58-45h92c22 0 33 13 29 31l-8 30H120c-18 0-28-8-30-16z" fill="#2563eb" />
+    <ellipse cx="142" cy="202" rx="36" ry="24" fill="#111827" />
+    <ellipse cx="268" cy="202" rx="36" ry="24" fill="#111827" />
+    <path d="M218 152l34-42h34c10 0 17 4 21 15l18 39" stroke="#1d4ed8" stroke-width="10" fill="none"
+        stroke-linecap="round" />
+    <text x="200" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#374151">Shoe
+        placeholder</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+    <rect width="400" height="300" rx="24" fill="#fefce8" />
+    <circle cx="200" cy="140" r="84" fill="#f59e0b" />
+    <path d="M150 118c18-18 42-28 66-20 26 9 40 34 38 60-30 4-56-2-84-20z" fill="#dc2626" />
+    <path d="M136 176c18 14 40 22 64 22s46-8 64-22" stroke="#92400e" stroke-width="8" fill="none"
+        stroke-linecap="round" />
+    <text x="200" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#92400e">Traditional
+        Food</text>
+</svg>
