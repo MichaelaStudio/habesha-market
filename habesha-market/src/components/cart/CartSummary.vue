@@ -1,49 +1,20 @@
 <template>
-  <div class="summary">
-    <div class="row">
-      <span>Subtotal</span>
-      <span>{{ total }} ETB</span>
-    </div>
-
-    <div class="row">
-      <span>Shipping</span>
-      <span>Free</span>
-    </div>
-
-    <div class="row total">
-      <strong>Total</strong>
-      <strong>{{ total }} ETB</strong>
-    </div>
-
+  <OrderSummary :total="total">
     <button class="checkout">
       Checkout
     </button>
-  </div>
+  </OrderSummary>
 </template>
 
 <script setup>
+import OrderSummary from "./OrderSummary.vue";
+
 defineProps({
   total: Number
 });
 </script>
 
 <style scoped>
-.summary {
-  padding: 20px;
-  border-top: 1px solid var(--color-border);
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
-}
-
-.total {
-  font-size: 18px;
-  margin-top: 10px;
-}
-
 .checkout {
   width: 100%;
   margin-top: 15px;

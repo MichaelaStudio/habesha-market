@@ -115,9 +115,8 @@
       <div class="mt-6 flex items-end justify-between gap-4">
         <div>
           <span class="text-xs text-gray-500 font-medium block mb-1">Price</span>
-          <div class="text-xl md:text-2xl font-bold text-gray-900 flex items-baseline gap-1">
-            <span class="text-sm font-semibold text-gray-500">ETB</span>
-            {{ product.price.toLocaleString() }}
+          <div class="text-xl md:text-2xl font-bold text-gray-900">
+            {{ formatCurrency(product.price) }}
           </div>
         </div>
 
@@ -138,6 +137,8 @@
 <script setup>
 import { ref } from 'vue';
 import { useCartStore } from '../../stores/cart';
+import { formatCurrency } from '../../utils/currency';
+import { getColorCode } from '../../utils/helpers';
 
 const props = defineProps({
   product: {
@@ -181,21 +182,6 @@ const openQuickView = () => {
   console.log('Quick view:', props.product.id);
 };
 
-const getColorCode = (colorName) => {
-  const map = {
-    'Black': '#000000',
-    'White': '#ffffff',
-    'Grey': '#9ca3af',
-    'Red': '#ef4444',
-    'Blue': '#3b82f6',
-    'Green': '#22c55e',
-    'Yellow': '#eab308',
-    'Brown': '#78350f',
-    'Gold': '#eab308',
-    'Silver': '#9ca3af'
-  };
-  return map[colorName] || '#e5e7eb';
-};
 </script>
 
 <style scoped>

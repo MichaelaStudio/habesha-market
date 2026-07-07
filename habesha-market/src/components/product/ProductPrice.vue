@@ -1,10 +1,12 @@
 <template>
   <div class="price">
-    <span>{{ price }} ETB</span>
+    <span>{{ formatCurrency(price) }}</span>
   </div>
 </template>
 
 <script setup>
+import { formatCurrency } from "../../utils/currency";
+
 defineProps({
   price: Number
 });

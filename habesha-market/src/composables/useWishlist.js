@@ -1,30 +1,27 @@
-import { ref, computed } from "vue";
-
-const wishlist = ref([]);
+import { computed } from "vue";
+import { useWishlistStore } from "../stores/wishlist";
 
 export function useWishlist() {
+  const store = useWishlistStore();
 
   const addToWishlist = (product) => {
-    const exists = wishlist.value.find(p => p.id === product.id);
-
-    if (!exists) {
-      wishlist.value.push(product);
-    }
+    store.add(product);
   };
 
   const removeFromWishlist = (id) => {
-    wishlist.value = wishlist.value.filter(p => p.id !== id);
+    store.remove(id);
   };
 
   const clearWishlist = () => {
-    wishlist.value = [];
+    store.clear();
   };
 
   const isInWishlist = (id) => {
-    return wishlist.value.some(p => p.id === id);
+    return store.items.some((p) => p.id === id);
   };
 
-  const count = computed(() => wishlist.value.length);
+  const wishlist = computed(() => store.items);
+  const count = computed(() => store.items.length);
 
   return {
     wishlist,

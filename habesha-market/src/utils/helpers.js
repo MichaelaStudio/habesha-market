@@ -24,3 +24,20 @@ export const isEmpty = (value) => {
 
 export const delay = (ms) =>
   new Promise((resolve) => setTimeout(resolve, ms));
+
+const COLOR_MAP = {
+  'Black': '#000000',
+  'White': '#ffffff',
+  'Grey': '#9ca3af',
+  'Red': '#ef4444',
+  'Blue': '#3b82f6',
+  'Green': '#22c55e',
+  'Yellow': '#eab308',
+  'Brown': '#78350f',
+  'Gold': '#eab308',
+  'Silver': '#9ca3af'
+};
+
+export const getColorCode = (colorName) => {
+  return COLOR_MAP[colorName] || '#e5e7eb';
+};

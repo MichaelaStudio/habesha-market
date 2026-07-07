@@ -17,8 +17,9 @@
 </template>
 
 <script setup>
+import { computed } from "vue";
 import { useRoute } from "vue-router";
-import { products } from "../data/products";
+import { useProductStore } from "../stores/products";
 
 import ProductGallery from "../components/product/ProductGallery.vue";
 import ProductPrice from "../components/product/ProductPrice.vue";
@@ -26,8 +27,7 @@ import ProductRating from "../components/product/ProductRating.vue";
 import ProductActions from "../components/product/ProductActions.vue";
 
 const route = useRoute();
+const store = useProductStore();
 
-const product = products.find(
-  (p) => p.id === Number(route.params.id)
-);
+const product = computed(() => store.getProductById(route.params.id));
 </script>

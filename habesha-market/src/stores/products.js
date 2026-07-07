@@ -4,6 +4,7 @@ import { products as initialProducts } from '../data/products';
 export const useProductStore = defineStore('products', {
   state: () => ({
     allProducts: initialProducts,
+    selectedProduct: null,
     searchQuery: '',
     filters: {
       categories: [],
@@ -113,6 +114,10 @@ export const useProductStore = defineStore('products', {
         if (p.colors) p.colors.forEach(c => colors.add(c));
       });
       return [...colors];
+    },
+
+    getProductById: (state) => {
+      return (id) => state.allProducts.find((p) => p.id === Number(id));
     }
   },
   
@@ -183,7 +188,6 @@ export const useProductStore = defineStore('products', {
     },
 
     async fetchProducts() {
-      // Simulate network request
       this.isLoading = true;
       return new Promise(resolve => {
         setTimeout(() => {
@@ -191,6 +195,10 @@ export const useProductStore = defineStore('products', {
           resolve();
         }, 800);
       });
+    },
+
+    selectProduct(id) {
+      this.selectedProduct = this.getProductById(id) || null;
     }
   }
 });

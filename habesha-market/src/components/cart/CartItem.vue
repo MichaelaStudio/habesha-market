@@ -4,7 +4,7 @@
 
     <div class="info">
       <h4>{{ item.name }}</h4>
-      <p>{{ item.price }} ETB</p>
+      <p>{{ formatCurrency(item.price) }}</p>
     </div>
 
     <div class="actions">
@@ -15,6 +15,7 @@
 
 <script setup>
 import { useCartStore } from "../../stores/cart";
+import { formatCurrency } from "../../utils/currency";
 
 const props = defineProps({
   item: Object
