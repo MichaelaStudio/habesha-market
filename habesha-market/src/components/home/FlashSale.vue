@@ -6,13 +6,15 @@
       <div v-for="p in products" :key="p.id" class="box">
         <img :src="p.image" />
         <p>{{ p.name }}</p>
-        <strong>{{ p.price }} ETB</strong>
+        <strong>{{ formatCurrency(p.price) }}</strong>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
+import { formatCurrency } from "../../utils/currency";
+
 defineProps({
   products: Array
 });

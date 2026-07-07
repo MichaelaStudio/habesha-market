@@ -78,8 +78,8 @@
           class="w-full h-1.5 bg-gray-200 rounded-full appearance-none cursor-pointer accent-black"
         >
         <div class="flex justify-between text-sm text-gray-500 mt-4 font-medium">
-          <span>0 ETB</span>
-          <span class="text-black font-bold">{{ store.filters.priceRange[1].toLocaleString() }} ETB</span>
+          <span>{{ formatCurrency(0) }}</span>
+          <span class="text-black font-bold">{{ formatCurrency(store.filters.priceRange[1]) }}</span>
         </div>
       </div>
     </div>
@@ -119,6 +119,7 @@
 
 <script setup>
 import { useProductStore } from '../../stores/products';
+import { formatCurrency } from '../../utils/currency';
 
 const store = useProductStore();
 

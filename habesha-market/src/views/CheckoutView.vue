@@ -3,19 +3,7 @@
     <h1>Checkout</h1>
 
     <section class="summary">
-      <h2>Order Summary</h2>
-      <div class="row">
-        <span>Subtotal</span>
-        <span>{{ total }} ETB</span>
-      </div>
-      <div class="row">
-        <span>Shipping</span>
-        <span>Free</span>
-      </div>
-      <div class="row total">
-        <strong>Total</strong>
-        <strong>{{ total }} ETB</strong>
-      </div>
+      <OrderSummary :total="total" :showTitle="true" />
     </section>
 
     <section class="address-form">
@@ -77,6 +65,7 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
 import { useCartStore } from "../stores/cart";
+import OrderSummary from "../components/cart/OrderSummary.vue";
 import promoImage from "@/assets/images/promo.png";
 
 const cart = useCartStore();
@@ -143,20 +132,8 @@ onMounted(loadAddress);
   padding: 24px;
 }
 
-.summary h2,
 .address-form h2 {
   margin: 0 0 18px;
-  font-size: 18px;
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-
-.total {
-  margin-top: 12px;
   font-size: 18px;
 }
 

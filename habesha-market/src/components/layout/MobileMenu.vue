@@ -6,7 +6,7 @@
 
     <router-link to="/cart">
       Cart
-      <span v-if="count" class="badge">{{ count }}</span>
+      <span v-if="cart.itemCount" class="badge">{{ cart.itemCount }}</span>
     </router-link>
 
     <router-link to="/wishlist">Wishlist</router-link>
@@ -15,11 +15,9 @@
 </template>
 
 <script setup>
-import { computed } from "vue";
 import { useCartStore } from "../../stores/cart";
 
 const cart = useCartStore();
-const count = computed(() => cart.items.length);
 </script>
 
 <style scoped>

@@ -9,7 +9,7 @@
       :item="item"
     />
 
-    <h2>Total: {{ cart.totalPrice }} ETB</h2>
+    <h2>Total: {{ formatCurrency(cart.totalPrice) }}</h2>
 
   </div>
 </template>
@@ -17,6 +17,7 @@
 <script setup>
 import { useCartStore } from "../stores/cart";
 import CartItem from "../components/cart/CartItem.vue";
+import { formatCurrency } from "../utils/currency";
 
 const cart = useCartStore();
 </script>

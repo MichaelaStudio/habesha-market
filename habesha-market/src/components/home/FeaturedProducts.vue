@@ -14,7 +14,7 @@
         <div class="card-body">
           <p class="category">Trending now</p>
           <h3>{{ p.name }}</h3>
-          <p class="price">{{ p.price }} ETB</p>
+          <p class="price">{{ formatCurrency(p.price) }}</p>
         </div>
       </div>
     </div>
@@ -22,6 +22,8 @@
 </template>
 
 <script setup>
+import { formatCurrency } from "../../utils/currency";
+
 defineProps({
   products: Array
 });

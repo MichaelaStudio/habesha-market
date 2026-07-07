@@ -16,7 +16,7 @@
         <div class="user-actions">
           <button class="cart-button" @click="$emit('toggleCart')" aria-label="Open cart">
             <span class="icon">🛒</span>
-            <span v-if="count > 0" class="badge">{{ count }}</span>
+            <span v-if="cart.itemCount > 0" class="badge">{{ cart.itemCount }}</span>
           </button>
           <button class="locale-button" type="button">🇪🇹 Ethiopian</button>
         </div>
@@ -47,7 +47,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from "vue";
+import { ref } from "vue";
 import { useCartStore } from "../../stores/cart";
 import { useRouter, useRoute } from "vue-router";
 import logo from "@/assets/images/logo.png";
@@ -56,7 +56,6 @@ import promoImage from "@/assets/images/promo.png";
 defineEmits(["toggleCart"]);
 
 const cart = useCartStore();
-const count = computed(() => cart.items.length);
 
 const router = useRouter();
 const route = useRoute();
