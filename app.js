@@ -56,6 +56,25 @@ const testimonials = [
 ];
 
 // ============================================
+// SECURITY HELPERS
+// ============================================
+
+/**
+ * Escape a value for safe insertion into HTML.
+ * Prevents DOM-based XSS when interpolating dynamic values into innerHTML.
+ */
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"'`]/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+    '`': '&#96;'
+  })[char]);
+}
+
+// ============================================
 // SHOPPING CART
 // ============================================
 
@@ -157,9 +176,9 @@ function renderCart() {
     // Render each cart item
     cartItemsEl.innerHTML = cart.map(item => `
       <div class="cart-item">
-        <img src="${item.product.image}" alt="${item.product.name}" class="cart-item-image">
+        <img src="${escapeHtml(item.product.image)}" alt="${escapeHtml(item.product.name)}" class="cart-item-image">
         <div class="cart-item-details">
-          <h4 class="cart-item-name">${item.product.name}</h4>
+          <h4 class="cart-item-name">${escapeHtml(item.product.name)}</h4>
           <p class="cart-item-price">$${item.product.price.toFixed(2)}</p>
           <div class="cart-item-qty">
             <button class="qty-btn" onclick="updateQuantity(${item.product.id}, -1)">−</button>
@@ -240,21 +259,21 @@ function renderProducts(category = 'all') {
     // Build badge HTML if applicable
     let badgeHTML = '';
     if (product.badge) {
-      badgeHTML = `<span class="product-badge badge-${product.badge}">${product.badge.toUpperCase()}</span>`;
+      badgeHTML = `<span class="product-badge badge-${escapeHtml(product.badge)}">${escapeHtml(product.badge.toUpperCase())}</span>`;
     }
 
     card.innerHTML = `
       <div class="product-image-container">
-        <img src="${product.image}" alt="${product.name}" class="product-image" loading="lazy">
+        <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" class="product-image" loading="lazy">
         ${badgeHTML}
       </div>
       <div class="product-info">
-        <span class="product-category-label">${product.category}</span>
-        <h3 class="product-name">${product.name}</h3>
-        <p class="product-description">${product.description}</p>
+        <span class="product-category-label">${escapeHtml(product.category)}</span>
+        <h3 class="product-name">${escapeHtml(product.name)}</h3>
+        <p class="product-description">${escapeHtml(product.description)}</p>
         <div class="price-row">
           <span class="product-price">$${product.price.toFixed(2)}</span>
-          <span class="product-price-etb">${product.priceETB}</span>
+          <span class="product-price-etb">${escapeHtml(product.priceETB)}</span>
         </div>
         <div class="product-rating">
           <span class="stars">${generateStars(product.rating)}</span>
@@ -356,7 +375,7 @@ function initSearch() {
     if (matches.length === 0) {
       searchResults.innerHTML = `
         <div class="search-no-results">
-          <p>No products found for "${e.target.value}"</p>
+          <p>No products found for "${escapeHtml(e.target.value)}"</p>
         </div>
       `;
       return;
@@ -364,11 +383,11 @@ function initSearch() {
 
     // Render matching results
     searchResults.innerHTML = matches.map(product => `
-      <div class="search-result-item" onclick="handleSearchResultClick('${product.category}', ${product.id})">
-        <img src="${product.image}" alt="${product.name}" class="search-result-image">
+      <div class="search-result-item" onclick="handleSearchResultClick('${escapeHtml(product.category)}', ${product.id})">
+        <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" class="search-result-image">
         <div class="search-result-info">
-          <h4 class="search-result-name">${product.name}</h4>
-          <span class="search-result-category">${product.category}</span>
+          <h4 class="search-result-name">${escapeHtml(product.name)}</h4>
+          <span class="search-result-category">${escapeHtml(product.category)}</span>
         </div>
         <span class="search-result-price">$${product.price.toFixed(2)}</span>
       </div>
@@ -555,12 +574,12 @@ function renderTestimonials() {
   container.innerHTML = testimonials.map(t => `
     <div class="testimonial-card animate-in">
       <div class="quote-icon">❝</div>
-      <p class="testimonial-text">${t.text}</p>
+      <p class="testimonial-text">${escapeHtml(t.text)}</p>
       <div class="testimonial-reviewer">
-        <div class="reviewer-avatar">${t.initial}</div>
+        <div class="reviewer-avatar">${escapeHtml(t.initial)}</div>
         <div class="reviewer-info">
-          <h4 class="reviewer-name">${t.name}</h4>
-          <span class="reviewer-location">${t.location}</span>
+          <h4 class="reviewer-name">${escapeHtml(t.name)}</h4>
+          <span class="reviewer-location">${escapeHtml(t.location)}</span>
         </div>
       </div>
     </div>
