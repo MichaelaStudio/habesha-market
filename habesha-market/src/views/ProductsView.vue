@@ -116,6 +116,10 @@ watch(() => route.query, () => {
 onMounted(async () => {
   store.initializeStore();
   applyRouteFilters();
-  await store.fetchProducts();
+  try {
+    await store.fetchProducts();
+  } catch (err) {
+    console.error("Failed to load products", err);
+  }
 });
 </script>

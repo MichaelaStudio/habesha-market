@@ -18,6 +18,7 @@ export const useProductStore = defineStore('products', {
     currentPage: 1,
     itemsPerPage: 12,
     isLoading: false,
+    error: null,
   }),
   
   getters: {
@@ -185,12 +186,15 @@ export const useProductStore = defineStore('products', {
     async fetchProducts() {
       // Simulate network request
       this.isLoading = true;
-      return new Promise(resolve => {
-        setTimeout(() => {
-          this.isLoading = false;
-          resolve();
-        }, 800);
-      });
+      this.error = null;
+      try {
+        await new Promise(resolve => setTimeout(resolve, 800));
+      } catch (err) {
+        this.error = err;
+        throw err;
+      } finally {
+        this.isLoading = false;
+      }
     }
   }
 });
